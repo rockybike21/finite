@@ -1,0 +1,36 @@
+:root { --bg: #F2F3E9; --card: #FAFAF6; --text: #252525; --muted: #626D63; --line: #D8DDD2; --btn: #182720; --btn-ink: #F2F3E9; --soft: #E1EBDB; color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111C17; --card: #22332A; --text: #F2F3E9; --muted: #A4B3A2; --line: #35483D; --btn: #C2D8B9; --btn-ink: #182720; --soft: #2C4337; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--text);
+  font: 16px/1.6 Manrope, Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; padding: 24px; }
+.wrap { width: min(460px, 100%); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 22px; letter-spacing: -0.04em; margin-bottom: 28px; justify-content: center; }
+.brand svg { width: 24px; height: 24px; color: var(--text); }
+.brand i { font-style: normal; color: #76AC5C; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px; text-align: center; }
+.avatar { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 14px; display: grid; place-items: center; background: var(--soft);
+  font-weight: 650; font-size: 20px; object-fit: cover; }
+h1 { font-size: 24px; line-height: 1.25; letter-spacing: -0.02em; margin: 0 0 6px; font-weight: 650; }
+p { color: var(--muted); margin: 6px 0; }
+.desc { color: var(--text); background: var(--soft); border-radius: 12px; padding: 10px 14px; margin: 14px 0; }
+.actions { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+a.btn { display: block; padding: 12px 16px; border-radius: 12px; text-decoration: none; font-weight: 600; border: 1px solid var(--line); color: var(--text); }
+a.btn.primary { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+.small { font-size: 13px; }
+.foot { text-align: center; margin-top: 22px; font-size: 13px; color: var(--muted); }
+
+/* long-form pages (privacy) */
+body.doc-page { display: block; }
+.doc { width: min(720px, 100%); margin: 40px auto 64px; }
+.doc .brand { justify-content: flex-start; }
+.doc h1 { font-size: 34px; margin-bottom: 12px; }
+.doc h2 { font-size: 19px; letter-spacing: -0.01em; margin: 36px 0 8px; font-weight: 650; }
+.doc p, .doc li { color: var(--text); }
+.doc .lead { font-size: 18px; }
+.doc .small { color: var(--muted); }
+.doc ul { padding-left: 20px; }
+.doc li { margin-bottom: 8px; }
+.doc code { background: var(--soft); padding: 1px 6px; border-radius: 6px; font-size: 14px; }
+.doc a { color: inherit; }

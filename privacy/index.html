@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · Finite</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc-page">
+  <main class="doc">
+    <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M18 15 H46 L32 29 Z"/><path d="M32 35 L46 49 H18 Z"/></g></svg><span>finite<i>.</i></span></div>
+    <h1>Privacy</h1>
+    <p class="lead">Finite helps you spend less time on screens, so it has no reason to collect your data. Your screen time stays on your computer. Nothing about it is sold, used for advertising, or shared unless you choose to.</p>
+    <p class="small">Last updated December 7, 2026.</p>
+
+    <h2>The Finite browser extension</h2>
+    <p>The extension counts time on websites and pauses sites when your limits say so. To do that it uses:</p>
+    <ul>
+      <li><b>The name of the site in your active tab</b> (for example <code>youtube.com</code>). It never reads page contents, and never sends the full address, search terms or page titles.</li>
+      <li><b>Whether the browser is in use</b>: whether its window is focused, and whether you've been idle for a minute, so time isn't counted while you're away.</li>
+      <li><b>Small technical details</b>: which browser it's running in, its own version number, whether it's allowed in private windows, and a random number that tells your browser profiles apart.</li>
+    </ul>
+    <p>This information goes <b>only to the Finite app on the same computer</b>, at the local address <code>127.0.0.1</code>. It never leaves your device. The extension doesn't talk to any other server, and has no analytics, ads, trackers or remote code.</p>
+    <p>It keeps a copy of your current limits in the browser's extension storage, so they still apply if the app restarts. Removing the extension deletes that copy.</p>
+
+    <h2>The Finite app</h2>
+    <ul>
+      <li><b>Screen time, history and daily summaries</b> are stored on your computer only. You choose how long they're kept, and can export or delete them in <b>Settings → Privacy</b>.</li>
+      <li><b>Sync between your devices is optional.</b> If you sign in under <b>Settings → Sync between devices</b>, Finite stores on its account server (Supabase, a hosted database): your email address, your limits (what they cover and the daily allowance), each signed-in computer's random id, name and when it last synced, and the seconds used on each limit per day (kept for 14 days). Nothing else is uploaded: no other apps or websites, page titles or history. Only your own signed-in account can read this data.</li>
+      <li><b>No analytics, ads or trackers</b>, and nothing is sold.</li>
+    </ul>
+    <p class="small">Friends and Circles, and earned time with photo checks, are not part of this version of Finite. If they return, this page will describe them before they're switched on.</p>
+
+    <h2>Your choices</h2>
+    <ul>
+      <li><b>Stop syncing</b> any time with <b>Sign out</b> in Settings → Sync between devices. To delete your account and everything synced with it, email us at the address below and we'll do it within 30 days.</li>
+      <li><b>Remove everything on your computer</b> by uninstalling Finite and the extension. Finite's data folder is <code>%APPDATA%\Finite</code> on Windows and <code>~/Library/Application Support/Finite</code> on Mac.</li>
+      <li><b>Children:</b> Finite is a general-audience app and works fully without an account.</li>
+    </ul>
+
+    <h2>Contact</h2>
+    <p>Questions about privacy, or to delete your account: <a href="mailto:haakmatthew121.0@gmail.com" id="contact">haakmatthew121.0@gmail.com</a></p>
+
+    <p class="foot">finite. Make time for life.</p>
+  </main>
+</body>
+</html>
