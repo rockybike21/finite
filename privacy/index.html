@@ -10,8 +10,8 @@
   <main class="doc">
     <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M18 15 H46 L32 29 Z"/><path d="M32 35 L46 49 H18 Z"/></g></svg><span>finite<i>.</i></span></div>
     <h1>Privacy</h1>
-    <p class="lead">Finite helps you spend less time on screens, so it has no reason to collect your data. Your screen time stays on your computer. Nothing about it is sold, used for advertising, or shared unless you choose to.</p>
-    <p class="small">Last updated December 7, 2026.</p>
+    <p class="lead">Finite helps you spend less time on screens, so it has no reason to collect your data. Your screen time stays on your own device unless you turn on sync. Nothing about it is sold, used for advertising, or shared unless you choose to.</p>
+    <p class="small">Last updated December 13, 2026.</p>
 
     <h2>The Finite browser extension</h2>
     <p>The extension counts time on websites and pauses sites when your limits say so. To do that it uses:</p>
@@ -23,18 +23,34 @@
     <p>This information goes <b>only to the Finite app on the same computer</b>, at the local address <code>127.0.0.1</code>. It never leaves your device. The extension doesn't talk to any other server, and has no analytics, ads, trackers or remote code.</p>
     <p>It keeps a copy of your current limits in the browser's extension storage, so they still apply if the app restarts. Removing the extension deletes that copy.</p>
 
-    <h2>The Finite app</h2>
+    <h2>The Finite app for Windows and Mac</h2>
     <ul>
       <li><b>Screen time, history and daily summaries</b> are stored on your computer only (unless you turn on sync, below). You choose how long they're kept, and can export or delete them in <b>Settings → Privacy</b>.</li>
       <li><b>Sync between your devices is optional.</b> If you sign in under <b>Settings → Sync between devices</b>, Finite stores on its account server (Supabase, a hosted database): your email address, your limits (what they cover and the daily allowance), each signed-in computer's random id, name and when it last synced, the seconds used on each limit per day (kept for 14 days), your always-paused and focus lists, focus schedules and reminder times, your Commitment settings (on or off, the unlock wait, a salted hash of the partner code but never the code itself, and the date and description of emergency unlocks), and, so your stats can add up all your devices, the seconds spent in each app and website and in each hour of the day (kept for 15 days). Nothing else is uploaded: no page addresses, window titles or long-term history. Only your own signed-in account can read this data.</li>
       <li><b>No analytics, ads or trackers</b>, and nothing is sold.</li>
     </ul>
+    <h2>The Finite app for Android</h2>
+    <p>Finite for Android uses Android's <b>Accessibility</b> service, which you turn on yourself. Android lets such a service see what's on the screen, so here is exactly what Finite uses it for:</p>
+    <ul>
+      <li><b>Which app is on screen</b>, checked once a second while the phone is on and unlocked, to count time.</li>
+      <li><b>Which website is open</b> in supported browsers. Finite reads the address bar and keeps only the site's name (for example <code>youtube.com</code>), never the full address or what you search for.</li>
+      <li><b>Going to the home screen</b> when a limit is reached or a focus session pauses something.</li>
+      <li><b>Keeping Commitment on.</b> Only while Commitment is on, Finite checks whether a system settings page is one that could switch Finite off or uninstall it, and if so goes to the home screen. The page's text isn't saved.</li>
+    </ul>
+    <p>It doesn't read your messages, passwords or anything else on the page, and it doesn't type for you. It also looks up the names of the apps on your phone, so you can choose which to limit; that list is never uploaded.</p>
+    <ul>
+      <li><b>Time per app and website</b> is stored in Finite's private storage on your phone for about 30 days, and isn't included in Android's backups.</li>
+      <li><b>Sync is optional.</b> If you sign in, the phone stores on the same account server: your email address, your limits (what they cover, the daily allowance and their reminder times), the phone's random id, name and when it last synced, and the seconds used on each limit per day (kept for 14 days). Time in apps and websites you haven't limited, your focus list and your Commitment settings stay on the phone.</li>
+      <li><b>No analytics, ads or trackers.</b> Finite uses the internet only for sync.</li>
+    </ul>
+
     <p class="small">Friends and Circles, and earned time with photo checks, are not part of this version of Finite. If they return, this page will describe them before they're switched on.</p>
 
     <h2>Your choices</h2>
     <ul>
-      <li><b>Stop syncing</b> any time with <b>Sign out</b> in Settings → Sync between devices. To delete your account and everything synced with it, email us at the address below and we'll do it within 30 days.</li>
-      <li><b>Remove everything on your computer</b> by uninstalling Finite and the extension. Finite's data folder is <code>%APPDATA%\Finite</code> on Windows and <code>~/Library/Application Support/Finite</code> on Mac.</li>
+      <li><b>Stop syncing</b> any time with <b>Sign out</b> in Settings → Sync between devices (on Android, Settings → Sync with your computer). To delete your account and everything synced with it, email us at the address below and we'll do it within 30 days.</li>
+      <li><b>Remove everything on your computer</b> by uninstalling Finite and the extension. Finite's data folder is <code>%APPDATA%\Finite</code> on Windows (<code>C:\ProgramData\Finite</code> if you installed it protected) and <code>~/Library/Application Support/Finite</code> on Mac.</li>
+      <li><b>Remove everything on your Android phone</b> by uninstalling Finite. If you signed in to sync, what was synced stays on the account server until you ask us to delete it.</li>
       <li><b>Children:</b> Finite is a general-audience app and works fully without an account.</li>
     </ul>
 
