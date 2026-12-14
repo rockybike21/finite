@@ -1,5 +1,5 @@
-// Invitation landing page: shows who invited you and lets you open Finite or download it.
-// Nothing is accepted here: accepting always happens inside Finite, signed in, with an explicit tap.
+// Invitation landing page: shows who invited you and lets you open Oraforth or download it.
+// Nothing is accepted here: accepting always happens inside Oraforth, signed in, with an explicit tap.
 (function () {
   const cfg = window.FINITE_CONFIG || {};
   const card = document.getElementById('card');
@@ -20,9 +20,9 @@
   }
   function actions() {
     const a = el('div', { class: 'actions' },
-      el('a', { class: 'btn primary', href: `finite://invite/${token}` }, 'Open in Finite'));
-    if (cfg.downloadUrl && /^https:\/\//.test(cfg.downloadUrl)) a.append(el('a', { class: 'btn', href: cfg.downloadUrl, rel: 'noopener' }, 'Get Finite for Windows'));
-    a.append(el('p', { class: 'small' }, "Don't have Finite yet? Install it, create a free account, then open this link again. Your invitation will be waiting."));
+      el('a', { class: 'btn primary', href: `finite://invite/${token}` }, 'Open in Oraforth'));
+    if (cfg.downloadUrl && /^https:\/\//.test(cfg.downloadUrl)) a.append(el('a', { class: 'btn', href: cfg.downloadUrl, rel: 'noopener' }, 'Get Oraforth for Windows'));
+    a.append(el('p', { class: 'small' }, "Don't have Oraforth yet? Install it, create a free account, then open this link again. Your invitation will be waiting."));
     return a;
   }
   function unavailable(text) {
@@ -31,7 +31,7 @@
 
   if (!token) return unavailable("This link isn't complete. Check that you copied all of it.");
   if (!/^https:\/\//.test(cfg.supabaseUrl || '') || !cfg.supabaseAnonKey) {
-    return show(el('h1', null, "You're invited to Finite"), el('p', null, 'Open this invitation in the Finite app.'), actions());
+    return show(el('h1', null, "You're invited to Oraforth"), el('p', null, 'Open this invitation in the Oraforth app.'), actions());
   }
 
   fetch(`${cfg.supabaseUrl}/rest/v1/rpc/preview_invite`, {
@@ -49,19 +49,19 @@
       const who = `${p.inviter_name} (@${p.inviter_username})`;
       if (p.kind === 'circle') {
         show(avatar,
-          el('h1', null, `Join ${p.circle_name} on Finite`),
+          el('h1', null, `Join ${p.circle_name} on Oraforth`),
           el('p', null, `${who} invited you · ${p.member_count} member${p.member_count === 1 ? '' : 's'}`),
           p.circle_description ? el('div', { class: 'desc' }, p.circle_description) : null,
-          el('p', { class: 'small' }, "I've invited you to join my circle on Finite. Set boundaries, challenge your friends, and make time for life."),
+          el('p', { class: 'small' }, "I've invited you to join my circle on Oraforth. Set boundaries, challenge your friends, and make time for life."),
           el('p', { class: 'small' }, 'Members see your name and @username. Your activity stays private unless you choose to share it.'),
           actions());
       } else {
         show(avatar,
-          el('h1', null, `${p.inviter_name} invited you to Finite`),
+          el('h1', null, `${p.inviter_name} invited you to Oraforth`),
           el('p', null, `@${p.inviter_username}`),
-          el('p', { class: 'small' }, "Join me on Finite. Let's build better digital habits together."),
+          el('p', { class: 'small' }, "Join me on Oraforth. Let's build better digital habits together."),
           actions());
       }
     })
-    .catch(() => show(el('h1', null, "You're invited to Finite"), el('p', null, "We couldn't load the details right now, but you can still open it in Finite."), actions()));
+    .catch(() => show(el('h1', null, "You're invited to Oraforth"), el('p', null, "We couldn't load the details right now, but you can still open it in Oraforth."), actions()));
 })();

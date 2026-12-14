@@ -3,5 +3,5 @@
 window.FINITE_CONFIG = {
   supabaseUrl: 'https://qyzimaeiseqzxoxgfffo.supabase.co',
   supabaseAnonKey: 'sb_publishable_RaZfceN74nwDnYi627njLQ_ctRwXF-F', // publishable (public) key
-  downloadUrl: '',        // where people get Finite, e.g. a GitHub Releases page with "Finite Setup.exe"
+  downloadUrl: '',        // where people get Oraforth, e.g. a GitHub Releases page with "Oraforth Setup.exe"
 };
